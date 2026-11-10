@@ -22,6 +22,8 @@ import { CommonIssuesPageComponent } from './common-issues-page/common-issues-pa
 import { RxjsPageComponent } from './rxjs-page/rxjs-page.component';
 import { ExercisesComponent } from './exercises/exercises.component';
 import { OtherNotesComponent } from './other-notes/other-notes.component';
+import { ShopPageComponent } from './shop-page/shop-page.component';
+import { ProductCardComponent } from './shop-page/product-card/product-card.component';
 
 
 @NgModule({
@@ -43,6 +45,8 @@ import { OtherNotesComponent } from './other-notes/other-notes.component';
     RxjsPageComponent,
     ExercisesComponent,
     OtherNotesComponent,
+    ShopPageComponent,
+    ProductCardComponent,
   ],
   imports: [
     CommonModule,

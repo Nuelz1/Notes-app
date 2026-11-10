@@ -1,0 +1,190 @@
+<body>
+    <div class="shop-page">
+        <header class="shop-header">
+            <div class="header-container" id="header">
+
+                <!--Brand Logo/Name-->
+                <div class="brand">
+                    <a href="#">
+                        <span class="brand-highlight">Shop</span>Nova
+                    </a>
+                </div>
+
+                <!--Navigation-->
+                <nav class="navigation" aria-label="Main Navigation">
+                    <ul>
+                        <li><a href="/pages/shop-page/#home">Home</a></li>
+                        <li><a href="/pages/shop-page/#products">Products</a></li>
+                        <li><a href="/pages/shop-page/#about">About</a></li>
+                        <li><a href="/pages/shop-page/#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <!--Shopping Cart-->
+                <div class="shopping-cart">
+                    <a href="#">
+                        <span class="cart-icon">🛒</span>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="hero-container">
+
+                <!-- Hero Content -->
+                <div class="hero-content">
+                    <span class="hero-label">Welcome to ShopNova</span>
+                    <h1 class="hero-heading">Elevate Your Everyday Essentials</h1>
+                    <p class="hero-description">Discover the latest trends and exclusive deals at ShopNova.</p>
+                    <div class="hero-actions">
+                        <button type="button" class="explore-button" (click)="scrollToProducts()">
+                            Explore Products
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="hero-image">
+                    <div class="image-container">
+                        <img src="assets/Images/hero-image.jpg" alt="ShopNova Hero Image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--product search and filter-->
+        <section class="product-search-filter">
+            <div class="search-filter-container">
+                <div class="search-container">
+                    <h2>Find Your Perfect Product</h2>
+                    <p>Use the search and filter options below to discover products that match your needs.</p>
+                    <input type="text" placeholder="Search products..." [(ngModel)]="searchQuery"
+                        (input)="filterProducts()">
+                </div>
+
+                <div class="filter-container">
+                    <h2>Filter by Category</h2>
+                    <p>Select a category to narrow down your product search.</p>
+
+                    <select [(ngModel)]="selectedCategory" (change)="filterProducts()">
+                        <option value="">All Categories</option>
+                        <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="product-list" id="products">
+            <div class="product-list">
+                <app-product-card [product]="product" *ngFor="let product of filteredProducts"
+                    (productClicked)="onProductClicked ($event)">
+                </app-product-card>
+            </div>
+        </section>
+
+        <!--About Section-->
+        <section class="shop-about" id="about">
+            <div class="about-container">
+
+                <!-- Hero / Headline Row -->
+                <div class="about-header">
+                    <span class="section-label">Our Story</span>
+                    <h2>About ShopNova</h2>
+                    <p>We are dedicated to bringing you premium everyday essentials that seamlessly blend exceptional
+                        quality with modern functionality.</p>
+                </div>
+
+                <!-- Core Values / Pillars Row -->
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="about-icon">✨</div>
+                        <h3>Premium Quality</h3>
+                        <p>Every product in our collection undergoes strict quality assessments to guarantee it meets
+                            our durability and performance standards.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">🌿</div>
+                        <h3>Sustainable Design</h3>
+                        <p>We focus on working with manufacturers who prioritize conscious production loops and
+                            materials wherever possible.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">🚚</div>
+                        <h3>Fast Delivery</h3>
+                        <p>With distribution networks set up to fulfill orders efficiently, your items arrive quickly
+                            and securely at your doorstep.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!--Contact Section-->
+        <section class="shop-contact" id="contact">
+            <div class="contact-container">
+
+                <!-- Section Text Header -->
+                <div class="contact-header">
+                    <span class="section-label">Get In Touch</span>
+                    <h2>Contact Our Support Team</h2>
+                    <p>Have questions about an order or a specific product? Drop us a line and our team will get back to
+                        you within 24 hours.</p>
+                </div>
+
+                <div class="contact-content-layout">
+                    <!-- Contact Interactive Form -->
+                    <form class="contact-form" (ngSubmit)="onSendMessage()">
+                        <div class="form-group">
+                            <label for="contactName">Full Name</label>
+                            <input type="text" id="contactName" name="name" placeholder="Enter your name"
+                                [(ngModel)]="contactForm.name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address</label>
+                            <input type="email" id="contactEmail" name="email" placeholder="you@example.com"
+                                [(ngModel)]="contactForm.email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage">Your Message</label>
+                            <textarea id="contactMessage" name="message" rows="5" placeholder="How can we help you?"
+                                [(ngModel)]="contactForm.message" required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-button">Send Message</button>
+                    </form>
+
+                    <!-- Contact Metadata Panel -->
+                    <div class="contact-info-panel">
+                        <div class="info-block">
+                            <h4>📍 Head Office</h4>
+                            <p>123 Commerce Avenue, Suite 400<br>Tech District, NY 10001</p>
+                        </div>
+
+                        <div class="info-block">
+                            <h4>✉️ Support Email</h4>
+                            <p><a href="mailto:support@shopnova.com">support@shopnova.com</a></p>
+                        </div>
+
+                        <div class="info-block">
+                            <h4>📞 Phone Hours</h4>
+                            <p>+1 (800) 555-NOVA<br>Mon - Fri, 9:00 AM - 5:00 PM EST</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+    </div>
+</body>

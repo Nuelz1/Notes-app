@@ -16,6 +16,7 @@ import { CommonIssuesPageComponent } from './pages/common-issues-page/common-iss
 import { RxjsPageComponent } from './pages/rxjs-page/rxjs-page.component';
 import { ExercisesComponent } from './pages/exercises/exercises.component';
 import { OtherNotesComponent } from './pages/other-notes/other-notes.component';
+import { ShopPageComponent } from './pages/shop-page/shop-page.component';
 
 
 const routes: Routes = [
@@ -35,6 +36,7 @@ const routes: Routes = [
   { path: 'pages/rxjs-page', loadChildren: () => import('./pages/pages.module').then(m => m.PagesModule), component: RxjsPageComponent },
   { path: 'pages/exercise-page', loadChildren: () => import('./pages/pages.module').then(m => m.PagesModule), component: ExercisesComponent },
   { path: 'pages/more-notes', loadChildren: () => import('./pages/pages.module').then(m => m.PagesModule), component: OtherNotesComponent },
+  {path: 'pages/shop-page', loadChildren: () => import('./pages/pages.module').then(m => m.PagesModule), component: ShopPageComponent},
 ];
 
 @NgModule({

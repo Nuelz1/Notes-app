@@ -1,0 +1,19 @@
+<div class="product-card">
+
+  <div>
+    <p *ngIf="product.discount">
+      Discount: {{product.discount}}%
+    </p>
+    <img [src]="product.productImage" [alt]="product.productName">
+  </div>
+
+  <div class="product-details">
+    <h3>{{ product.productName }}</h3>
+    <p>Price: {{ product.price | currency }}</p>
+    <p>Category: {{ product.category }}</p>
+    <app-stars [rating]="product.rating"></app-stars>
+  </div>
+  <div class="product-button">
+    <button type="button" (click)="addToCart()">Add to Cart</button>
+  </div>
+</div>
