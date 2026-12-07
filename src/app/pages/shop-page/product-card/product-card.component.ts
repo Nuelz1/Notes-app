@@ -1,5 +1,6 @@
 import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import { Product } from '../Product-interface/product.interface';
+import { ProductRecord } from '../Product-interface/product-record.interface';
 
 
 @Component({
@@ -10,13 +11,38 @@ import { Product } from '../Product-interface/product.interface';
 
 export class ProductCardComponent implements OnInit {
 
-  @Input() product: Product;
+  @Input() product: ProductRecord;
 
-  @Output() productClicked = new EventEmitter<Product>();
+  @Output() productClicked = new EventEmitter<ProductRecord>();
 
   addToCart(): void{
     this.productClicked.emit(this.product)
   }
+
+  @Output() productEditModalClicked = new EventEmitter<ProductRecord>();
+
+  editProductModal(): void{
+    this.productEditModalClicked.emit(this.product)
+  }
+
+  @Output() productDetailsClicked = new EventEmitter<ProductRecord>();
+
+  viewDetails(): void{
+    this.productDetailsClicked.emit(this.product)
+  }
+
+  @Output() productEditClicked = new EventEmitter<ProductRecord>();
+
+  editProduct(): void{
+    this.productEditClicked.emit(this.product)
+  }
+
+  @Output() productDeleteClicked = new EventEmitter<ProductRecord>();
+
+  deleteProduct(): void{
+    this.productDeleteClicked.emit(this.product)
+  }
+
   constructor() { }
 
   ngOnInit(): void {

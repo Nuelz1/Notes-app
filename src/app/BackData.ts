@@ -3,10 +3,12 @@ import { InMemoryDbService } from 'angular-in-memory-web-api';
 // I use this interface as a type for strong typing data
 import { IComplexData, IData, IObservableData } from './pages/testing-page/data-interface';
 
+import { ProductRecord } from './pages/shop-page/Product-interface/product-record.interface';
+
 export class BackData implements InMemoryDbService {
 // id is a required field in InMemoryDbService. It gets data by id.
 // All changes to this data is retained in memory.
-  createDb(): { data: IData[], complexData: IComplexData[], observableData: IObservableData[]}{
+  createDb(): { data: IData[], complexData: IComplexData[], observableData: IObservableData[], products: ProductRecord[] } {
     //first collection of data
     let data: IData[] = [
       {
@@ -224,6 +226,141 @@ export class BackData implements InMemoryDbService {
         tags: [],
       },
     ];
-    return { data, complexData, observableData };
+
+    //collection of product data for shopPage
+    let products: ProductRecord[] = [
+  {
+    id:1,
+    productName: "Leather Loafers",
+    productImage: "assets/Images/products/leather-loafers.jpg",
+    price: 99.03,
+    category: "Footwear",
+    rating: 4.9,
+    discount: 15
+  },
+  {
+    id:2,
+    productName: "Waterproof Rain Jacket",
+    productImage: "assets/Images/products/waterproof-rain-jacket.jpg",
+    price: 35.63,
+    category: "Clothing",
+    rating: 4.6
+  },
+  {
+    id:3,
+    productName: "Wool Knit Scarf",
+    productImage: "assets/Images/products/wool-knit-scarf.jpg",
+    price: 69.79,
+    category: "Accessories",
+    rating: 4.7,
+    discount: 50
+  },
+  {
+    id:4,
+    productName: "Bluetooth Pocket Speaker",
+    productImage: "assets/Images/products/bluetooth-pocket-speaker.jpg",
+    price: 175.98,
+    category: "Electronics",
+    rating: 4.0,
+    discount: 20
+  },
+  {
+    id:5,
+    productName: "Stainless Steel Chef Knife",
+    productImage: "assets/Images/products/stainless-steel-chef-knife.jpg",
+    price: 20.08,
+    category: "Home & Kitchen",
+    rating: 4.9,
+    discount: 15
+  },
+  {
+    id:6,
+    productName: "Moisturizing Lip Balm",
+    productImage: "assets/Images/products/moisturizing-lip-balm.jpg",
+    price: 18.81,
+    category: "Beauty & Personal Care",
+    rating: 4.6
+  },
+  {
+    id:7,
+    productName: "Compact Bike Pump",
+    productImage: "assets/Images/products/compact-bike-pump.jpg",
+    price: 73.86,
+    category: "Sports & Outdoors",
+    rating: 4.1,
+    discount: 20
+  },
+  {
+    id:8,
+    productName: "Remote Control Drone",
+    productImage: "assets/Images/products/remote-control-drone.jpg",
+    price: 20.63,
+    category: "Toys & Games",
+    rating: 4.5
+  },
+  {
+    id:9,
+    productName: "Athletic Training Shoes",
+    productImage: "assets/Images/products/athletic-training-shoes.jpg",
+    price: 119.64,
+    category: "Footwear",
+    rating: 4.8
+  },
+  {
+    id:10,
+    productName: "Tailored Blazer",
+    productImage: "assets/Images/products/tailored-blazer.jpg",
+    price: 17.12,
+    category: "Clothing",
+    rating: 4.8,
+    discount: 10
+  },
+  {
+    id:11,
+    productName: "Stainless Steel Watch",
+    productImage: "assets/Images/products/stainless-steel-watch.jpg",
+    price: 23.21,
+    category: "Accessories",
+    rating: 4.8,
+    discount: 15
+  },
+  {
+    id:12,
+    productName: "Ergonomic Wireless Mouse",
+    productImage: "assets/Images/products/ergonomic-wireless-mouse.jpg",
+    price: 116.51,
+    category: "Electronics",
+    rating: 4.2,
+    discount: 15
+  },
+  {
+    id:13,
+    productName: "Premium Stainless Steel Chef Knife",
+    productImage: "assets/Images/products/premium-stainless-steel-chef-knife.jpg",
+    price: 14.72,
+    category: "Home & Kitchen",
+    rating: 4.7,
+    discount: 10
+  },
+  {
+    id:14,
+    productName: "Charcoal Face Scrub",
+    productImage: "assets/Images/products/charcoal-face-scrub.jpg",
+    price: 43.21,
+    category: "Beauty & Personal Care",
+    rating: 4.7,
+    discount: 50
+  },
+  {
+    id:15,
+    productName: "Yoga Mat with Carrying Strap",
+    productImage: "assets/Images/products/yoga-mat-with-carrying-strap.jpg",
+    price: 36.52,
+    category: "Sports & Outdoors",
+    rating: 4.5,
+    discount: 30
+  }]
+  
+    return { data, complexData, observableData, products };
   }
 }

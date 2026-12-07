@@ -83,7 +83,11 @@
         <section class="product-list" id="products">
             <div class="product-list">
                 <app-product-card [product]="product" *ngFor="let product of filteredProducts"
-                    (productClicked)="onProductClicked ($event)">
+                    (productClicked)="onProductClicked ($event)"
+                    (productDetailsClicked)="onViewProductDetails ($event)"
+                    (productEditClicked)="editProduct ($event)"
+                    (productDeleteClicked)="onProductDeleteClicked ($event)"
+                    (productEditModalClicked)="openProductFormModal($event)">
                 </app-product-card>
             </div>
         </section>
@@ -186,5 +190,136 @@
         </section>
 
 
+        <section class="product-creation">
+            <form [formGroup]="productForm" class="product-form" (ngSubmit)="onSubmit()">
+                <h2>{{editingProduct ? 'Edit Product' : 'Create New Product'}}</h2>
+
+                <!--Product Name Input-->
+                <div>
+                    <label for="productName" class="form-label">Product Name</label>
+                    <input id="productName" formControlName="productName" type="text" placeholder="Enter Product Name">
+                    <div *ngIf="
+                                productForm.get('productName')?.invalid && (productForm.get('productName')?.dirty || productForm.get('productName')?.touched )
+                                ">
+                        <small *ngIf="productForm.get('productName')?.errors?.['required']">
+                            Product Name is required
+                        </small>
+
+                        <small *ngIf="productForm.get('productName')?.errors?.['minlength']">
+                            Product Name must be at least 3 characters long.
+                        </small>
+
+                    </div>
+                </div>
+
+
+                <!--Product Price Input-->
+                <div>
+                    <label for="price" class="form-label">Product Price</label>
+                    <input id="price" formControlName="price" type="number" placeholder="Enter Product Price">
+
+                    <div *ngIf="
+                                productForm.get('price')?.invalid && (productForm.get('price')?.dirty || productForm.get('price')?.touched)
+                                ">
+                        <small *ngIf="productForm.get('price')?.errors?.['required']">
+                            Product Price is required
+                        </small>
+                        <small *ngIf="productForm.get('price')?.errors?.['min']">
+                            Product Price must be zero or greater.
+                        </small>
+                    </div>
+
+                </div>
+
+                <!--Product Image-->
+                <div>
+                    <label for="productImage" class="form-label">Image URL</label>
+                    <input id="productImage" formControlName="productImage" type="text" placeholder="Enter Image URL">
+
+
+                    <div *ngIf="
+                                productForm.get('productImage')?.invalid && (productForm.get('productImage')?.dirty || productForm.get('productImage')?.touched)
+                                ">
+                        <small *ngIf="productForm.get('productImage')?.errors?.['required']">
+                            Product Image URL is required
+                        </small>
+                    </div>
+                </div>
+
+
+                <div>
+                    <label for="category" class="form-label">Product Category</label>
+                    <input id="category" formControlName="category" type="text" placeholder="Enter Product Category">
+                    <div *ngIf="
+                                productForm.get('category')?.invalid && (productForm.get('category')?.dirty || productForm.get('category')?.touched)
+                                ">
+                        <small *ngIf="productForm.get('category')?.errors?.['required']">
+                            Product Category is required
+                        </small>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="rating" class="form-label">Product Rating</label>
+                    <input id="rating" formControlName="rating" type="number" placeholder="Enter Product Rating">
+                    <div *ngIf="
+                                productForm.get('rating')?.invalid && (productForm.get('rating')?.dirty || productForm.get('rating')?.touched)
+                                ">
+                        <small *ngIf="productForm.get('rating')?.errors?.['required']">
+                            Product Rating is required
+                        </small>
+                        <small
+                            *ngIf="productForm.get('rating')?.errors?.['min'] || productForm.get('rating')?.errors?.['max']">
+                            Product Rating must be between 0 and 5.
+                        </small>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="discount" class="form-label">Product Discount</label>
+                    <input id="discount" formControlName="discount" type="number" placeholder="Enter Product Discount">
+
+                    <div *ngIf="
+                                productForm.get('discount')?.invalid && (productForm.get('discount')?.dirty || productForm.get('discount')?.touched)
+                                ">
+                        <small
+                            *ngIf="productForm.get('discount')?.errors?.['min'] || productForm.get('discount')?.errors?.['max']">
+                            Product Discount must be between 0 and 100.
+                        </small>
+                    </div>
+
+                </div>
+                <button type="submit">
+                    {{ editingProduct ? 'Update Product':  ' Ceate Product'}}
+                </button>
+                <button *ngIf="editingProduct" type="button" (click)="cancelEdit()">Cancel Update</button>
+
+            </form>
+        </section>
+
+        <!--Product Details-->
+        <section *ngIf="selectedProduct">
+            <div>
+                <h2>Product Details</h2>
+                <div class="product-details-card">
+                    <img [src]="selectedProduct.productImage" [alt]="selectedProduct.productName">
+                    <div class="product-info">
+                        <h3>{{ selectedProduct.productName }}</h3>
+                        <p>Price: {{ selectedProduct.price | currency }}</p>
+                        <p>Category: {{ selectedProduct.category }}</p>
+                        <app-stars [rating]="selectedProduct.rating"></app-stars>
+                        <p *ngIf="selectedProduct.discount">Discount: {{ selectedProduct.discount }}%</p>
+                    </div>
+                </div>
+                <button type="button" (click)="scrollToProducts()">back to products</button>
+            </div>
+
+        </section>
+
+        <section>
+           <button (click)="openProductFormModal()" type="button">Create New Product</button>
+        </section>
+
+        
     </div>
 </body>

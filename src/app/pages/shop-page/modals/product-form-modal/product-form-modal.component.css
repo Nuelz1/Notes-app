@@ -1,0 +1,141 @@
+/* Modal Container & Header Layout */
+.modal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border-bottom: none;
+  border-radius: 0.75rem;
+}
+
+.modal-title {
+  margin: 0 0 1.25rem 0;
+  padding-bottom: 0.875rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1e293b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Form & Body */
+.product-form {
+  width: 100%;
+}
+
+.modal-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Form Field Groups */
+.mb-3 {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.1rem;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.4rem;
+}
+
+/* Inputs */
+.product-form input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.95rem;
+  color: #0f172a;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.product-form input::placeholder {
+  color: #94a3b8;
+}
+
+.product-form input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Invalid Input Highlighting (Angular Reactive Form Classes) */
+.product-form input.ng-invalid.ng-touched,
+.product-form input.ng-invalid.ng-dirty {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.product-form input.ng-invalid.ng-touched:focus,
+.product-form input.ng-invalid.ng-dirty:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+/* Validation Error Text */
+.product-form small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #dc2626;
+}
+
+/* Footer & Buttons */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem 0 0 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.modal-footer .btn {
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease, opacity 0.2s ease;
+}
+
+.modal-footer .btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Primary Submit Button */
+.modal-footer .btn-primary {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.modal-footer .btn-primary:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.modal-footer .btn-primary:disabled {
+  background-color: #93c5fd;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+/* Secondary Cancel Button */
+.modal-footer .btn-secondary {
+  background-color: #e2e8f0;
+  color: #334155;
+}
+
+.modal-footer .btn-secondary:hover {
+  background-color: #cbd5e1;
+  color: #1e293b;
+}

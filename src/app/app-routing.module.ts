@@ -37,6 +37,7 @@ const routes: Routes = [
   { path: 'pages/exercise-page', loadChildren: () => import('./pages/pages.module').then(m => m.PagesModule), component: ExercisesComponent },
   { path: 'pages/more-notes', loadChildren: () => import('./pages/pages.module').then(m => m.PagesModule), component: OtherNotesComponent },
   {path: 'pages/shop-page', loadChildren: () => import('./pages/pages.module').then(m => m.PagesModule), component: ShopPageComponent},
+  {path: 'pages/shop-page', loadChildren: () => import('./pages/pages.module').then(m => m.PagesModule), component: ShopPageComponent},
 ];
 
 @NgModule({

@@ -1,36 +1,57 @@
-/* ==========================================================================
-   0. Global Base Reset Settings
-   ========================================================================== */
-:host, .shop-page {
-  display: block;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+/* =========================================
+   Base & Page Layout
+   ========================================= */
+.shop-page {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: #0f172a;
   background-color: #f8fafc;
-  scroll-behavior: smooth;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
 }
 
-/* ==========================================================================
-   1. Header & Navigation Section
-   ========================================================================== */
+.header-container,
+.hero-container,
+.search-filter-container,
+.about-container,
+.contact-container,
+section.product-list {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #2563eb;
+  background-color: #eff6ff;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+/* =========================================
+   Header & Navigation
+   ========================================= */
 .shop-header {
-  background-color: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
   position: sticky;
   top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  z-index: 100;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .header-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
-  height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  height: 4.5rem;
 }
 
 .brand a {
@@ -38,7 +59,7 @@
   font-weight: 800;
   color: #0f172a;
   text-decoration: none;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .brand-highlight {
@@ -47,18 +68,18 @@
 
 .navigation ul {
   display: flex;
+  align-items: center;
+  gap: 2rem;
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 32px;
 }
 
 .navigation a {
-  text-decoration: none;
-  color: #475569;
   font-size: 0.95rem;
   font-weight: 500;
-  padding: 6px 0;
+  color: #475569;
+  text-decoration: none;
   transition: color 0.2s ease;
 }
 
@@ -67,456 +88,546 @@
 }
 
 .shopping-cart a {
-  text-decoration: none;
+  position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  position: relative;
-  width: 44px;
-  height: 44px;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
   background-color: #f1f5f9;
-  border-radius: 50%;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #0f172a;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
 }
 
 .shopping-cart a:hover {
   background-color: #e2e8f0;
-  transform: scale(1.05);
-}
-
-.cart-icon {
-  font-size: 1.3rem;
-  line-height: 1;
 }
 
 .cart-count {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  background-color: #ef4444;
+  background-color: #2563eb;
   color: #ffffff;
   font-size: 0.75rem;
   font-weight: 700;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  border-radius: 9999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 0 2px #ffffff;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
 }
 
-/* ==========================================================================
-   2. Hero Marketing Showcase
-   ========================================================================== */
+/* =========================================
+   Hero Section
+   ========================================= */
 .hero-section {
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  padding: 80px 24px;
-  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+  padding: 4.5rem 0;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .hero-container {
-  max-width: 1200px;
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
+  grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
-}
-
-.hero-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  gap: 3rem;
 }
 
 .hero-label {
+  display: inline-block;
   font-size: 0.85rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: #2563eb;
-  background-color: #eff6ff;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  margin-bottom: 18px;
-  display: inline-block;
+  background-color: #dbeafe;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
 }
 
 .hero-heading {
-  font-size: 3rem;
+  font-size: 2.85rem;
   font-weight: 800;
   line-height: 1.15;
   color: #0f172a;
-  margin: 0 0 16px 0;
-  letter-spacing: -0.03em;
+  margin: 0 0 1rem 0;
+  letter-spacing: -0.025em;
 }
 
 .hero-description {
-  font-size: 1.125rem;
-  line-height: 1.5;
+  font-size: 1.1rem;
   color: #475569;
-  margin: 0 0 32px 0;
+  margin: 0 0 2rem 0;
+  max-width: 500px;
 }
 
 .explore-button {
-  background-color: #2563eb;
-  color: #ffffff;
-  border: none;
-  font-family: inherit;
+  padding: 0.85rem 1.75rem;
   font-size: 1rem;
   font-weight: 600;
-  padding: 14px 32px;
-  border-radius: 8px;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 0.6rem;
   cursor: pointer;
-  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
-  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .explore-button:hover {
   background-color: #1d4ed8;
-  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+  transform: translateY(-1px);
 }
 
-.explore-button:active {
-  transform: scale(0.98);
-}
-
-.image-container {
-  width: 100%;
-  max-width: 520px;
-  aspect-ratio: 4 / 3;
-  border-radius: 20px;
+.hero-image .image-container {
+  border-radius: 1rem;
   overflow: hidden;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.12);
 }
 
-.image-container img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.hero-image img {
   display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: cover;
 }
 
-/* ==========================================================================
-   3. Product Search and Dynamic Filter Panels
-   ========================================================================== */
+/* =========================================
+   Product Search & Filter
+   ========================================= */
 .product-search-filter {
-  background-color: #ffffff;
-  padding: 48px 24px 24px 24px;
+  padding: 3rem 0 1.5rem 0;
 }
 
 .search-filter-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  gap: 32px;
-  justify-content: space-between;
-}
-
-.search-container,
-.filter-container {
-  flex: 1;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.5rem;
+  background-color: #ffffff;
+  padding: 1.75rem;
+  border-radius: 0.85rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 .search-container h2,
 .filter-container h2 {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
+  margin: 0 0 0.25rem 0;
   color: #0f172a;
-  margin: 0 0 4px 0;
 }
 
 .search-container p,
 .filter-container p {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: #64748b;
-  margin: 0 0 16px 0;
+  margin: 0 0 0.85rem 0;
 }
 
-.search-container input[type="text"],
+.search-container input,
 .filter-container select {
   width: 100%;
-  height: 46px;
-  padding: 10px 16px;
-  font-family: inherit;
+  padding: 0.65rem 0.9rem;
   font-size: 0.95rem;
-  color: #1e293b;
+  color: #0f172a;
   background-color: #f8fafc;
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  outline: none;
+  border-radius: 0.5rem;
   box-sizing: border-box;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.filter-container select {
-  cursor: pointer;
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' fill='none' viewBox='0 0 24 24' stroke-width='2.5' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5' /%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 16px center;
-  background-size: 16px;
-  padding-right: 44px;
-}
-
-.search-container input[type="text"]:focus,
+.search-container input:focus,
 .filter-container select:focus {
+  outline: none;
   background-color: #ffffff;
   border-color: #2563eb;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
-/* ==========================================================================
-   4. Infinite Catalog Product List Grid System
-   ========================================================================== */
+/* =========================================
+   Product List Grid
+   ========================================= */
 section.product-list {
-  background-color: #ffffff;
-  padding: 16px 24px 64px 24px;
+  padding-top: 2rem;
+  padding-bottom: 4.5rem;
 }
 
-div.product-list {
-  max-width: 1200px;
-  margin: 0 auto;
+section.product-list > .product-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  padding: 0;
 }
 
-/* ==========================================================================
-   5. About Us Branding/Story Area
-   ========================================================================== */
+/* =========================================
+   About Section
+   ========================================= */
 .shop-about {
-  background-color: #f8fafc;
-  padding: 80px 24px;
-}
-
-.about-container {
-  max-width: 1200px;
-  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 5rem 0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .about-header {
   text-align: center;
-  max-width: 600px;
-  margin: 0 auto 56px auto;
+  max-width: 650px;
+  margin: 0 auto 3rem auto;
 }
 
-.section-label {
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #2563eb;
-  letter-spacing: 0.05em;
-}
-
-.about-header h2,
-.contact-header h2 {
-  font-size: 2.25rem;
+.about-header h2 {
+  font-size: 2rem;
   font-weight: 800;
+  margin: 0 0 0.75rem 0;
   color: #0f172a;
-  margin: 8px 0 16px 0;
-  letter-spacing: -0.02em;
 }
 
-.about-header p,
-.contact-header p {
-  font-size: 1.05rem;
+.about-header p {
   color: #475569;
-  line-height: 1.6;
+  font-size: 1.05rem;
   margin: 0;
 }
 
 .about-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  gap: 1.75rem;
 }
 
 .about-card {
-  background-color: #ffffff;
-  padding: 32px;
-  border-radius: 16px;
+  background-color: #f8fafc;
+  padding: 2rem;
+  border-radius: 0.85rem;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
 }
 
 .about-icon {
-  font-size: 2rem;
-  margin-bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.4rem;
+  background-color: #dbeafe;
+  border-radius: 0.65rem;
+  margin-bottom: 1rem;
 }
 
 .about-card h3 {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
+  margin: 0 0 0.5rem 0;
   color: #0f172a;
-  margin: 0 0 12px 0;
 }
 
 .about-card p {
-  font-size: 0.95rem;
+  font-size: 0.925rem;
   color: #475569;
-  line-height: 1.6;
   margin: 0;
 }
 
-/* ==========================================================================
-   6. Contact Form and Corporate Info Module
-   ========================================================================== */
+/* =========================================
+   Contact Section
+   ========================================= */
 .shop-contact {
-  background-color: #ffffff;
-  padding: 80px 24px;
-  border-top: 1px solid #e2e8f0;
-}
-
-.contact-container {
-  max-width: 1200px;
-  margin: 0 auto;
+  padding: 5rem 0;
+  background-color: #f8fafc;
 }
 
 .contact-header {
-  margin-bottom: 48px;
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 3rem auto;
+}
+
+.contact-header h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 0.75rem 0;
+  color: #0f172a;
+}
+
+.contact-header p {
+  color: #475569;
+  margin: 0;
 }
 
 .contact-content-layout {
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: 64px;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2.5rem;
   align-items: start;
 }
 
 .contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 0.85rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
-.form-group {
+.contact-form .form-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  margin-bottom: 1.25rem;
 }
 
-.form-group label {
+.contact-form label {
   font-size: 0.875rem;
   font-weight: 600;
   color: #334155;
+  margin-bottom: 0.4rem;
 }
 
-.form-group input,
-.form-group textarea {
-  font-family: inherit;
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
   font-size: 0.95rem;
-  padding: 12px 16px;
+  font-family: inherit;
+  color: #0f172a;
   background-color: #f8fafc;
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  outline: none;
-  color: #1e293b;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  border-radius: 0.5rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
   background-color: #ffffff;
   border-color: #2563eb;
-  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 .submit-button {
-  align-self: flex-start;
-  background-color: #0f172a;
-  color: #ffffff;
-  font-family: inherit;
-  font-weight: 600;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
   font-size: 0.95rem;
-  padding: 14px 32px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2563eb;
   border: none;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.2s ease;
 }
 
 .submit-button:hover {
-  background-color: #1e293b;
+  background-color: #1d4ed8;
 }
 
 .contact-info-panel {
-  background-color: #f8fafc;
-  padding: 40px;
-  border-radius: 16px;
-  border: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 1.25rem;
+}
+
+.info-block {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 0.85rem;
+  border: 1px solid #e2e8f0;
 }
 
 .info-block h4 {
   font-size: 1rem;
   font-weight: 700;
+  margin: 0 0 0.4rem 0;
   color: #0f172a;
-  margin: 0 0 8px 0;
 }
 
 .info-block p {
-  font-size: 0.95rem;
+  font-size: 0.925rem;
   color: #475569;
-  line-height: 1.5;
   margin: 0;
 }
 
 .info-block a {
   color: #2563eb;
   text-decoration: none;
+  font-weight: 500;
 }
 
 .info-block a:hover {
   text-decoration: underline;
 }
 
-/* ==========================================================================
-   7. Responsive Framework Media Breakpoint Queries
-   ========================================================================== */
-@media (max-width: 968px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
+/* =========================================
+   Product Form / Creation Section
+   ========================================= */
+.product-creation {
+  max-width: 720px;
+  margin: 2.5rem auto;
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 0.85rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+}
 
+.product-creation .product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.product-creation h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.5rem 0;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.product-creation .form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.4rem;
+}
+
+.product-creation input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.95rem;
+  color: #0f172a;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-creation input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.product-creation input.ng-invalid.ng-touched,
+.product-creation input.ng-invalid.ng-dirty {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.product-creation small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #dc2626;
+}
+
+.product-creation button[type="submit"],
+.product-creation button[type="button"] {
+  padding: 0.7rem 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.product-creation button[type="submit"] {
+  background-color: #2563eb;
+  color: #ffffff;
+  margin-right: 0.75rem;
+}
+
+.product-creation button[type="submit"]:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.product-creation button[type="submit"]:disabled {
+  background-color: #93c5fd;
+  cursor: not-allowed;
+}
+
+.product-creation button[type="button"] {
+  background-color: #e2e8f0;
+  color: #334155;
+}
+
+.product-creation button[type="button"]:hover {
+  background-color: #cbd5e1;
+}
+
+/* =========================================
+   Create New Product Action Section
+   ========================================= */
+.shop-page > section:has(> button[type="button"]) {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.shop-page > section > button[type="button"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 0.55rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.shop-page > section > button[type="button"]::before {
+  content: "+";
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.shop-page > section > button[type="button"]:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+}
+
+.shop-page > section > button[type="button"]:active {
+  transform: scale(0.98);
+}
+
+
+/* =========================================
+   Responsive Breakpoints
+   ========================================= */
+@media (max-width: 900px) {
+  .hero-container,
+  .search-filter-container,
+  .about-grid,
   .contact-content-layout {
     grid-template-columns: 1fr;
-    gap: 48px;
+  }
+
+  .hero-heading {
+    font-size: 2.2rem;
   }
 }
 
-@media (max-width: 768px) {
-.header-container {
-height: auto;
-padding: 16px;
-flex-direction: column;
-gap: 16px;
-}
-.navigation ul {
-gap: 20px;
-}
-.hero-container {
-grid-template-columns: 1fr;
-text-align: center;
-gap: 32px;
-}
-.hero-content {
-align-items: center;
-}
-.hero-heading {
-font-size: 2.25rem;
-}
-.image-container {
-max-width: 100%;
-aspect-ratio: 16 / 10;
-}
-.search-filter-container {
-flex-direction: column;
-gap: 24px;
-}
+@media (max-width: 640px) {
+  .navigation {
+    display: none;
+  }
 }

@@ -24,6 +24,9 @@ import { ExercisesComponent } from './exercises/exercises.component';
 import { OtherNotesComponent } from './other-notes/other-notes.component';
 import { ShopPageComponent } from './shop-page/shop-page.component';
 import { ProductCardComponent } from './shop-page/product-card/product-card.component';
+import { ProductFormModalComponent } from './shop-page/modals/product-form-modal/product-form-modal.component';
+import { ProductDetailsModalComponent } from './shop-page/modals/product-details-modal/product-details-modal.component';
+import { DeleteConfirmationModalComponent } from './shop-page/modals/delete-confirmation-modal/delete-confirmation-modal.component';
 
 
 @NgModule({
@@ -47,6 +50,9 @@ import { ProductCardComponent } from './shop-page/product-card/product-card.comp
     OtherNotesComponent,
     ShopPageComponent,
     ProductCardComponent,
+    ProductFormModalComponent,
+    ProductDetailsModalComponent,
+    DeleteConfirmationModalComponent,
   ],
   imports: [
     CommonModule,

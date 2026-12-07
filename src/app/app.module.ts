@@ -23,7 +23,7 @@ import { FormsModule } from '@angular/forms';
     NgbModule,
     ReactiveFormsModule,
     HttpClientModule,
-    HttpClientInMemoryWebApiModule.forRoot(BackData, { passThruUnknownUrl: true }),
+    HttpClientInMemoryWebApiModule.forRoot(BackData, {put204: false}),
     FormsModule
   ],
   providers: [],
