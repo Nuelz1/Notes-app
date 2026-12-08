@@ -1,1 +1,6 @@
-<p>delete-confirmation-modal works!</p>
+<div>
+    <h1>Confirm Deletion</h1>
+    <p>Are you sure you want to delete <strong>{{ product?.productName }}</strong>?</p>
+    <button type="button" (click)="ondeleteModal()">Delete</button>
+    <button type="button" (click)="onCancel()">Cancel</button>
+</div>

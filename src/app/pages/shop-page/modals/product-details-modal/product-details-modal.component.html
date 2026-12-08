@@ -1,1 +1,19 @@
-<p>product-details-modal works!</p>
+<div> 
+    <section *ngIf="product">
+            <div>
+                <h2>Product Details</h2>
+                <div class="product-details-card">
+                    <img [src]="product.productImage" [alt]="product.productName">
+                    <div class="product-info">
+                        <h3>{{ product.productName }}</h3>
+                        <p>Price: {{ product.price | currency }}</p>
+                        <p>Category: {{ product.category }}</p>
+                        <app-stars [rating]="product.rating"></app-stars>
+                        <p *ngIf="product.discount">Discount: {{product.discount }}%</p>
+                    </div>
+                </div>
+                <button type="button" (click)="closeModal()">back to products</button>
+            </div>
+
+    </section>
+</div>

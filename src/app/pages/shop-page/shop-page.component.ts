@@ -5,7 +5,9 @@ import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { ProductRecord } from './Product-interface/product-record.interface';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ProductFormModalComponent } from './modals/product-form-modal/product-form-modal.component';
-
+import { ProductDetailsModalComponent } from './modals/product-details-modal/product-details-modal.component';
+import { DeleteConfirmationModalComponent } from './modals/delete-confirmation-modal/delete-confirmation-modal.component';
+import { ChangeDetectorRef } from '@angular/core';
 
 @Component({
   selector: 'app-shop-page',
@@ -22,7 +24,7 @@ export class ShopPageComponent implements OnInit {
   editingProduct: ProductRecord | null = null;
   showProductFormModal: boolean = false;
 
-  constructor(private productService: ProductService, private modalService: NgbModal) { }
+  constructor(private productService: ProductService, private modalService: NgbModal, private changeDetectorRef: ChangeDetectorRef) { }
 
   openProductFormModal(product: ProductRecord | null = null) {
     const modalRef = this.modalService.open(ProductFormModalComponent);
@@ -57,6 +59,29 @@ export class ShopPageComponent implements OnInit {
           }
         });
       }
+    }).catch((error) => {
+      console.log('Modal dismissed:', error);
+    });
+  }
+
+  openProductDetailsModal(product: ProductRecord) {
+    const modalRef = this.modalService.open(ProductDetailsModalComponent);
+    modalRef.componentInstance.product = product;
+
+    modalRef.result.then((result: ProductRecord) => {
+      // Handle any actions after the modal is closed, if needed
+    }).catch((error) => {
+      console.log('Modal dismissed:', error);
+    });
+  }
+
+  openProductDeleteModal(product: ProductRecord) {
+    const modalRef = this.modalService.open(DeleteConfirmationModalComponent);
+    modalRef.componentInstance.product = product;
+
+    modalRef.result.then((result: ProductRecord) => {
+      // Handle any actions after the modal is closed, if needed
+      this.onProductDeleteClicked(result);
     }).catch((error) => {
       console.log('Modal dismissed:', error);
     });
@@ -127,6 +152,8 @@ export class ShopPageComponent implements OnInit {
 
   onViewProductDetails(product: ProductRecord): void{
     this.selectedProduct = product;
+    this.changeDetectorRef.detectChanges(); // Ensure the view updates before scrolling
+    document.getElementById('product-details')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   scrollToProducts() {
@@ -158,6 +185,11 @@ export class ShopPageComponent implements OnInit {
 
   editProduct(product: ProductRecord) {
     this.editingProduct = product;
+    
+    this.changeDetectorRef.detectChanges(); // Ensure the view updates before scrolling
+    document.getElementById('product-edit')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    
     this.productForm.setValue({
       productName: product.productName,
       productImage: product.productImage,
@@ -182,6 +214,7 @@ export class ShopPageComponent implements OnInit {
       const updatedProduct: ProductRecord ={ ...this.editingProduct, ...this.productForm.value };
       console.log('Sending update request:', updatedProduct);
       this.productService.updateProduct(updatedProduct).subscribe({
+        
         next: (product) => {
           console.log('Product updated successfully:', product);
           const index = this.products.findIndex(p => p.id === this.editingProduct?.id);

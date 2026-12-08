@@ -1,0 +1,98 @@
+/* =========================================
+   Delete Confirmation Modal Container
+   ========================================= */
+:host {
+  display: block;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+div {
+  padding: 1.75rem;
+  background-color: #ffffff;
+  border-radius: 0.85rem;
+  color: #0f172a;
+}
+
+/* =========================================
+   Header & Warning Icon
+   ========================================= */
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 0.85rem 0;
+  padding-bottom: 0.85rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+h1::before {
+  content: "⚠️";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  font-size: 1.1rem;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+}
+
+/* =========================================
+   Confirmation Message
+   ========================================= */
+p {
+  margin: 0 0 1.5rem 0;
+  font-size: 0.975rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
+p strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* =========================================
+   Action Buttons (Delete & Cancel)
+   ========================================= */
+button[type="button"] {
+  padding: 0.65rem 1.3rem;
+  font-size: 0.925rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+button[type="button"]:active {
+  transform: scale(0.98);
+}
+
+/* Primary Danger Button: Delete (1st button) */
+button[type="button"]:first-of-type {
+  background-color: #dc2626;
+  color: #ffffff;
+  margin-right: 0.75rem;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+}
+
+button[type="button"]:first-of-type:hover {
+  background-color: #b91c1c;
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.3);
+}
+
+/* Secondary Neutral Button: Cancel (2nd button) */
+button[type="button"]:last-of-type {
+  background-color: #e2e8f0;
+  color: #334155;
+}
+
+button[type="button"]:last-of-type:hover {
+  background-color: #cbd5e1;
+  color: #0f172a;
+}

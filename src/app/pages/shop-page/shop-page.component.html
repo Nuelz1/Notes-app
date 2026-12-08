@@ -87,7 +87,9 @@
                     (productDetailsClicked)="onViewProductDetails ($event)"
                     (productEditClicked)="editProduct ($event)"
                     (productDeleteClicked)="onProductDeleteClicked ($event)"
-                    (productEditModalClicked)="openProductFormModal($event)">
+                    (productEditModalClicked)="openProductFormModal($event)"
+                    (productDetailsModalClicked)="openProductDetailsModal($event)"
+                    (productDeleteModalClicked)="openProductDeleteModal($event)">
                 </app-product-card>
             </div>
         </section>
@@ -190,7 +192,7 @@
         </section>
 
 
-        <section class="product-creation">
+        <section class="product-creation" id="product-edit">
             <form [formGroup]="productForm" class="product-form" (ngSubmit)="onSubmit()">
                 <h2>{{editingProduct ? 'Edit Product' : 'Create New Product'}}</h2>
 
@@ -298,7 +300,7 @@
         </section>
 
         <!--Product Details-->
-        <section *ngIf="selectedProduct">
+        <section *ngIf="selectedProduct" id="product-details">
             <div>
                 <h2>Product Details</h2>
                 <div class="product-details-card">

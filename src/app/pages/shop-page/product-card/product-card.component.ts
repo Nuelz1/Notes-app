@@ -13,6 +13,12 @@ export class ProductCardComponent implements OnInit {
 
   @Input() product: ProductRecord;
 
+  @Output() productDetailsModalClicked = new EventEmitter<ProductRecord>();
+
+  viewDetailsModal(): void{
+    this.productDetailsModalClicked.emit(this.product)
+  }
+
   @Output() productClicked = new EventEmitter<ProductRecord>();
 
   addToCart(): void{
@@ -42,7 +48,11 @@ export class ProductCardComponent implements OnInit {
   deleteProduct(): void{
     this.productDeleteClicked.emit(this.product)
   }
+  @Output() productDeleteModalClicked = new EventEmitter<ProductRecord>();
 
+  deleteProductModal():void{
+    this.productDeleteModalClicked.emit(this.product)
+  }
   constructor() { }
 
   ngOnInit(): void {
